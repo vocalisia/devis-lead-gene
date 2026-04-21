@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devis — 30 Leads Qualifiés / Mois | Lead-Gene</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0052CC;
+    --primary-light: #4D8BFF;
+    --primary-bg: #EFF5FF;
+    --primary-bg-soft: #f0f6ff;
+    --dark: #0A1628;
+    --emerald: #00B88A;
+    --emerald-bg: #EDFAF5;
+    --emerald-border: #A7F3D0;
+    --coral: #FF5B35;
+    --coral-soft: #FF7A59;
+    --coral-bg: #FFF3EF;
+    --slate-50: #F7F9FC;
+    --slate-100: #F1F5F9;
+    --slate-200: #E2E8F0;
+    --slate-400: #94A3B8;
+    --slate-500: #64748B;
+    --slate-600: #475569;
+    --slate-900: #0f172a;
+    --gold: #FFD700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--dark) 0%, #122138 100%);
+    color: white;
+    padding: 48px 40px;
+    border-radius: 24px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(77,139,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand svg {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .brand-name span { color: var(--primary-light); }
+  .devis-ref {
+    text-align: right;
+    font-size: 13px;
+    color: var(--slate-400);
+  }
+  .devis-ref strong { color: white; font-weight: 600; display: block; font-size: 15px; margin-top: 2px; }
+
+  .hero-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--emerald) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--slate-400);
+    max-width: 700px;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+  }
+
+  /* INFO CLIENT */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .info-card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--slate-200);
+  }
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--slate-500);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .info-card strong { font-size: 16px; font-weight: 600; display: block; margin-bottom: 4px; }
+  .info-card p { font-size: 14px; color: var(--slate-600); margin: 2px 0; }
+
+  /* SECTION */
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+
+  /* PROBLEM SOLUTION */
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .ps-card {
+    padding: 28px;
+    border-radius: 20px;
+    position: relative;
+  }
+  .ps-problem {
+    background: #FFF3EF;
+    border: 1px solid #FFCDC7;
+  }
+  .ps-solution {
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald-border);
+  }
+  .ps-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .ps-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--dark);
+  }
+  .ps-card ul { list-style: none; padding: 0; }
+  .ps-card li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--slate-600);
+  }
+  .ps-problem li::before { content: "✕ "; color: #ef4444; font-weight: 700; margin-right: 4px; }
+  .ps-solution li::before { content: "✓ "; color: var(--emerald); font-weight: 700; margin-right: 4px; }
+
+  /* METHODE */
+  .methode {
+    background: white;
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid var(--slate-200);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .step {
+    text-align: left;
+  }
+  .step-number {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .step h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--dark); }
+  .step p { font-size: 13px; color: var(--slate-500); }
+
+  /* OFFRE PRINCIPALE */
+  .offre-box {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a2a45 100%);
+    color: white;
+    padding: 48px;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .offre-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(0,184,138,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .offre-label {
+    display: inline-block;
+    background: var(--coral);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .offre-box h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .offre-box .sub { color: var(--slate-400); font-size: 16px; margin-bottom: 32px; position: relative; z-index: 1; }
+
+  .offre-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .feature {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .feature-icon {
+    width: 24px;
+    height: 24px;
+    background: rgba(0,184,138,0.15);
+    color: var(--emerald);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .feature-text { font-size: 14px; line-height: 1.5; color: #cbd5e1; }
+  .feature-text strong { color: white; font-weight: 600; display: block; }
+
+  .pricing-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .price-main {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, white 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .price-period { color: var(--slate-400); font-size: 14px; padding-bottom: 6px; }
+  .price-hta { color: var(--slate-400); font-size: 12px; }
+
+  /* OPTIONS TABLE */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .option-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 2px solid var(--slate-200);
+    position: relative;
+    transition: all 0.2s;
+  }
+  .option-card.featured {
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(0,82,204,0.1);
+  }
+  .option-card.featured::before {
+    content: "⭐ RECOMMANDÉ";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .option-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .option-tag {
+    display: inline-block;
+    background: var(--primary-bg);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .option-price {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--dark);
+    letter-spacing: -1.5px;
+    margin: 16px 0 4px;
+  }
+  .option-price small { font-size: 16px; color: var(--slate-500); font-weight: 500; }
+  .option-subprice { font-size: 13px; color: var(--slate-500); margin-bottom: 20px; }
+
+  .option-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+  .option-list li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--slate-600);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .check {
+    color: var(--emerald);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* TABLE DETAIL */
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .detail-table th {
+    background: var(--slate-100);
+    padding: 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-600);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .detail-table td {
+    padding: 16px;
+    border-top: 1px solid var(--slate-200);
+    font-size: 14px;
+    color: var(--slate-600);
+  }
+  .detail-table td strong { color: var(--dark); font-weight: 600; }
+  .detail-table tr.total td {
+    background: var(--primary-bg-soft);
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 16px;
+  }
+  .detail-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* GARANTIES */
+  .garantie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .garantie {
+    background: linear-gradient(135deg, var(--emerald-bg) 0%, white 100%);
+    border: 1px solid var(--emerald-border);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .garantie-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--emerald);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 auto 12px;
+  }
+  .garantie h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--dark); }
+  .garantie p { font-size: 12px; color: var(--slate-500); }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 24px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .cta-section h2 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .cta-section p { color: rgba(255,255,255,0.85); margin-bottom: 24px; font-size: 15px; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: white;
+    color: var(--primary);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* SIGNATURES */
+  .sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .sign-box {
+    background: white;
+    border: 1px dashed var(--slate-200);
+    padding: 28px;
+    border-radius: 16px;
+    min-height: 180px;
+  }
+  .sign-box .info-label { margin-bottom: 16px; }
+  .sign-line {
+    border-bottom: 1px solid var(--slate-200);
+    margin-top: 60px;
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--slate-500);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--slate-500);
+    font-size: 12px;
+    border-top: 1px solid var(--slate-200);
+  }
+  .footer strong { color: var(--dark); }
+
+  @media (max-width: 768px) {
+    .info-grid, .ps-grid, .options-grid, .sign-grid, .offre-features { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .garantie-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .header { padding: 32px 24px; }
+    .offre-box { padding: 32px 24px; }
+  }
+  @media print {
+    body { background: white; }
+    .container { padding: 0; }
+    .header, .offre-box, .cta-section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="lg-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0052CC"/>
+              <stop offset="100%" stop-color="#4D8BFF"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#lg-grad)"/>
+          <path d="M 14 46 L 14 38 L 22 38 L 22 46 Z" fill="rgba(255,255,255,0.35)"/>
+          <path d="M 26 46 L 26 30 L 34 30 L 34 46 Z" fill="rgba(255,255,255,0.55)"/>
+          <path d="M 38 46 L 38 20 L 46 20 L 46 46 Z" fill="#FFFFFF"/>
+          <path d="M 14 22 L 30 14 L 46 6 L 50 10 L 46 14 L 46 10 L 30 18 L 16 26 Z" fill="#FFFFFF" opacity="0.95"/>
+          <circle cx="48" cy="8" r="3" fill="#FF5B35"/>
+        </svg>
+        <div class="brand-name">Lead<span>-Gene</span></div>
+      </div>
+      <div class="devis-ref">
+        DEVIS
+        <strong>#LG-2026-0421</strong>
+        <div style="margin-top:4px;">Valable jusqu'au 21 mai 2026</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-title">Proposition Commerciale · Lead Generation IA</div>
+      <h1><span class="highlight">30 Leads Qualifiés</span> par Mois<br>Aide à Domicile — Val-de-Marne (94)</h1>
+      <p class="hero-sub">Machine de génération de leads pilotée par IA, déployée en 7 jours. Prospection multicanale automatisée, qualification 12 critères, prise de RDV directe dans votre agenda.</p>
+      <div class="hero-badges">
+        <div class="badge"><span class="badge-dot"></span> Clé en main sous 7 jours</div>
+        <div class="badge"><span class="badge-dot"></span> Sans engagement au-delà de 3 mois</div>
+        <div class="badge"><span class="badge-dot"></span> Garantie volume ou remboursé</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INFO CLIENT / PRESTATAIRE -->
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-label">Prestataire</div>
+      <strong>Lead-Gene</strong>
+      <p>AI Lead Machine · B2B Sales Automation</p>
+      <p>contact@lead-gene.com</p>
+      <p>lead-gene.com</p>
+    </div>
+    <div class="info-card">
+      <div class="info-label">Client</div>
+      <strong>[NOM DE VOTRE STRUCTURE]</strong>
+      <p>Service d'Aide à Domicile</p>
+      <p>Zone : Val-de-Marne (94)</p>
+      <p>Contact : [email] · [téléphone]</p>
+    </div>
+  </div>
+
+  <!-- PROBLEME / SOLUTION -->
+  <section class="section">
+    <div class="section-title">Le constat</div>
+    <h2>Pourquoi la prospection classique ne suffit plus</h2>
+
+    <div class="ps-grid">
+      <div class="ps-card ps-problem">
+        <div class="ps-icon">⚠️</div>
+        <h3>Situation actuelle</h3>
+        <ul>
+          <li>CPC Google Ads en hausse (5-7€ sur "aide à domicile")</li>
+          <li>Concurrents agressifs : Ouihelp, Petits-fils, O2 (80-200K€/mois en ads)</li>
+          <li>Coordinatrice accaparée par relances téléphoniques</li>
+          <li>Taux de conversion leads → clients faible (4-8%)</li>
+          <li>Visibilité faible dans les 47 communes du 94</li>
+        </ul>
+      </div>
+      <div class="ps-card ps-solution">
+        <div class="ps-icon">🚀</div>
+        <h3>Notre solution IA</h3>
+        <ul>
+          <li>30 leads qualifiés & exclusifs chaque mois</li>
+          <li>Sourcing IA multi-sources (GMB, Pages Jaunes, réseaux seniors)</li>
+          <li>Qualification 12 critères (GIR, budget, urgence, commune)</li>
+          <li>Prise de RDV automatique dans votre agenda</li>
+          <li>Reporting temps réel + CRM intégré</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODE -->
+  <section class="section">
+    <div class="section-title">La méthode en 4 étapes</div>
+    <h2>De la mise en place à la réception des RDV</h2>
+
+    <div class="methode">
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Setup IA · J1-J3</h4>
+          <p>Onboarding, calibration des 12 critères, connexion CRM et agenda.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Sourcing · J4-J5</h4>
+          <p>Scraping sources 94, enrichissement par IA, filtrage qualité.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Qualification · J6-J7</h4>
+          <p>Séquence multicanale (email, LinkedIn, WhatsApp, téléphone).</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>Livraison RDV</h4>
+          <p>RDV qualifiés directement dans votre agenda, 7j/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRE PRINCIPALE -->
+  <section class="section">
+    <div class="offre-box">
+      <div class="offre-label">Offre recommandée</div>
+      <h2>Pack Lead-Gene · 30 Leads / Mois</h2>
+      <p class="sub">Formule standard avec engagement 3 mois — idéale pour valider la rentabilité du canal</p>
+
+      <div class="offre-features">
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>30 leads qualifiés/mois</strong>Prospects chauds du Val-de-Marne (94)</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Qualification 12 critères</strong>GIR, APA, budget, urgence, commune, décideur</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Multicanal IA</strong>Email · LinkedIn · WhatsApp · Téléphone</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Prise de RDV automatique</strong>Calendly / Google Calendar / Outlook</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Dashboard temps réel</strong>Suivi leads, conversion, ROI</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Intégration CRM</strong>HubSpot, Salesforce, Pipedrive, sur mesure</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Leads exclusifs</strong>Non revendus à la concurrence</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text"><strong>Chef de projet dédié</strong>Point hebdo + ajustements continus</div>
+        </div>
+      </div>
+
+      <div class="pricing-row">
+        <div class="price-main">2 490€</div>
+        <div class="price-period">/ mois<br><span class="price-hta">Net · engagement 3 mois</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 FORMULES -->
+  <section class="section">
+    <div class="section-title">Choix de formule</div>
+    <h2>Deux options selon votre volume d'engagement</h2>
+
+    <div class="options-grid">
+      <div class="option-card">
+        <h3>Starter</h3>
+        <div class="option-tag">3 mois d'engagement</div>
+        <div class="option-price">2 490€<small> /mois</small></div>
+        <div class="option-subprice">Soit 83€ / lead qualifié</div>
+        <ul class="option-list">
+          <li><span class="check">✓</span> 30 leads qualifiés / mois</li>
+          <li><span class="check">✓</span> Qualification 12 critères</li>
+          <li><span class="check">✓</span> Prise de RDV automatisée</li>
+          <li><span class="check">✓</span> Dashboard reporting</li>
+          <li><span class="check">✓</span> Chef de projet dédié</li>
+          <li><span class="check">✓</span> Setup sous 7 jours</li>
+          <li><span style="color:var(--slate-400);">—</span> Setup fee : 1 990€</li>
+        </ul>
+      </div>
+
+      <div class="option-card featured">
+        <h3>Pro Exclusif</h3>
+        <div class="option-tag" style="background:var(--coral-bg); color:var(--coral);">6 mois d'engagement</div>
+        <div class="option-price">2 190€<small> /mois</small></div>
+        <div class="option-subprice">Soit 73€ / lead qualifié · Économisez 1 800€</div>
+        <ul class="option-list">
+          <li><span class="check">✓</span> 30 leads exclusifs / mois</li>
+          <li><span class="check">✓</span> Qualification 12 critères + score IA</li>
+          <li><span class="check">✓</span> Prise de RDV automatisée</li>
+          <li><span class="check">✓</span> Dashboard + analytics avancés</li>
+          <li><span class="check">✓</span> Chef de projet dédié + call hebdo</li>
+          <li><span class="check">✓</span> Setup sous 7 jours</li>
+          <li><span class="check">✓</span> <strong>Setup fee OFFERT (−1 990€)</strong></li>
+          <li><span class="check">✓</span> <strong>Bonus : landing page conversion optimisée offerte</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL CHIFFRE -->
+  <section class="section">
+    <div class="section-title">Détail tarifaire</div>
+    <h2>Formule Starter — Détail des montants</h2>
+
+    <table class="detail-table">
+      <thead>
+        <tr>
+          <th>Désignation</th>
+          <th class="num">Qté</th>
+          <th class="num">Prix unitaire</th>
+          <th class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Setup IA + onboarding</strong><br><span style="font-size:13px; color:var(--slate-500);">Configuration machine IA, calibration ciblage 94, intégrations CRM</span></td>
+          <td class="num">1</td>
+          <td class="num">1 990,00 €</td>
+          <td class="num">1 990,00 €</td>
+        </tr>
+        <tr>
+          <td><strong>Abonnement mensuel · 30 leads qualifiés/mois</strong><br><span style="font-size:13px; color:var(--slate-500);">Sourcing, qualification, prise de RDV, reporting, chef de projet</span></td>
+          <td class="num">3 mois</td>
+          <td class="num">2 490,00 €</td>
+          <td class="num">7 470,00 €</td>
+        </tr>
+        <tr>
+          <td><strong>Landing page conversion optimisée</strong><br><span style="font-size:13px; color:var(--slate-500);">Création page dédiée (optionnel, offerte formule Pro)</span></td>
+          <td class="num">1</td>
+          <td class="num">890,00 €</td>
+          <td class="num">890,00 €</td>
+        </tr>
+        <tr class="total">
+          <td colspan="3" style="text-align:right;">TOTAL (3 mois)</td>
+          <td class="num">10 350,00 €</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px; color:var(--slate-500); margin-top:12px;">
+      <strong>Modalités de paiement</strong> : 40% à la signature (setup + mois 1) · 30% au début du mois 2 · 30% au début du mois 3 · Virement SEPA ou CB récurrente.
+    </p>
+  </section>
+
+  <!-- ROI -->
+  <section class="section">
+    <div class="section-title">Retour sur investissement</div>
+    <h2>Projection économique sur 3 mois</h2>
+
+    <table class="detail-table">
+      <thead>
+        <tr>
+          <th>Indicateur</th>
+          <th class="num">Mois 1</th>
+          <th class="num">Mois 2</th>
+          <th class="num">Mois 3</th>
+          <th class="num">Cumul 3 mois</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Leads qualifiés livrés</td><td class="num">30</td><td class="num">30</td><td class="num">30</td><td class="num"><strong>90</strong></td></tr>
+        <tr><td>Taux de closing attendu (15%)</td><td class="num">4-5</td><td class="num">4-5</td><td class="num">4-5</td><td class="num"><strong>~13 clients</strong></td></tr>
+        <tr><td>Panier moyen mensuel (aide à domicile)</td><td class="num">1 800 €</td><td class="num">1 800 €</td><td class="num">1 800 €</td><td class="num">—</td></tr>
+        <tr><td>CA généré (rétention 18 mois)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>420 000 €+</strong></td></tr>
+        <tr class="total">
+          <td>ROI estimé sur 18 mois</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>× 40</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- GARANTIES -->
+  <section class="section">
+    <div class="section-title">Nos engagements</div>
+    <h2>3 garanties qui sécurisent votre investissement</h2>
+
+    <div class="garantie-grid">
+      <div class="garantie">
+        <div class="garantie-icon">✓</div>
+        <h4>Garantie volume</h4>
+        <p>30 leads livrés ou mois prorogé gratuitement</p>
+      </div>
+      <div class="garantie">
+        <div class="garantie-icon">⚡</div>
+        <h4>Garantie délai</h4>
+        <p>Opérationnel sous 7 jours ou setup remboursé</p>
+      </div>
+      <div class="garantie">
+        <div class="garantie-icon">🛡️</div>
+        <h4>Exclusivité 94</h4>
+        <p>1 seul partenaire par département, pas de doublon concurrent</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Prêt à recevoir vos 30 premiers leads ?</h2>
+    <p>Signature du devis → Setup sous 7 jours → Premiers leads dès la semaine 2</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">📞 Réserver un call de 30min</a>
+      <a href="#" class="btn btn-secondary">✉️ Signer ce devis</a>
+    </div>
+  </section>
+
+  <!-- SIGNATURES -->
+  <section class="section">
+    <div class="section-title">Signature & acceptation</div>
+
+    <div class="sign-grid">
+      <div class="sign-box">
+        <div class="info-label">Pour Lead-Gene</div>
+        <div style="font-size:14px; color:var(--slate-600);">
+          Nom : ______________________<br>
+          Fonction : __________________<br>
+          Date : _____________________
+        </div>
+        <div class="sign-line">Signature et cachet</div>
+      </div>
+      <div class="sign-box">
+        <div class="info-label">Pour le client — Bon pour accord</div>
+        <div style="font-size:14px; color:var(--slate-600);">
+          Nom : ______________________<br>
+          Fonction : __________________<br>
+          Date : _____________________
+        </div>
+        <div class="sign-line">Signature et mention "Bon pour accord"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CGV / FOOTER -->
+  <div class="footer">
+    <p><strong>Lead-Gene</strong> · AI Lead Machine · lead-gene.com · contact@lead-gene.com</p>
+    <p style="margin-top:8px;">
+      Devis établi le 21 avril 2026 · Valable 30 jours · Prix en euros nets · TVA non applicable, article 293 B du CGI ·
+      Conditions générales disponibles sur lead-gene.com/cgv
+    </p>
+    <p style="margin-top:8px; font-size:11px;">
+      Conformité RGPD — Les leads sont collectés dans le respect du Règlement Général sur la Protection des Données.
+      Opt-in vérifié. Droit d'accès, de rectification et de suppression garantis.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
