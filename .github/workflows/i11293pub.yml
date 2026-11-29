@@ -1,0 +1,9 @@
+name: i11293pub
+on:
+  push:
+    branches: [ main, master ]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi-public-i11293
